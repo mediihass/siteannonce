@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* 🎨Importation de polices Google Fonts 
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Itim&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+*/
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme {
+ /* custom colors */--color-primary: #3498db ;--color-secondary: #BE123C ;--color-rose-500: oklch(0.7 0.15 25);--color-mint-500: oklch(0.72 0.11 178);
+ /*custom fonts */--font-titre: "Itim";
+ }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Dark mode activé par la classe .dark sur html */
+  html.dark body {
+    @apply bg-gray-900 text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'itim';
+  }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Styles spécifiques pour le dark mode */
+.dark .bg-white {
+  @apply bg-gray-800;
+}
+
+.dark .bg-gray-50 {
+  @apply bg-gray-900;
+}
+
+.dark .text-gray-900 {
+  @apply text-white;
+}
+
+.dark .text-gray-700 {
+  @apply text-gray-300;
+}
+
+.dark .text-gray-600 {
+  @apply text-gray-400;
+}
+
+.dark .border-gray-200 {
+  @apply border-gray-700;
+}
+
+.dark .border-gray-300 {
+  @apply border-gray-600;
+}
+
+.dark .shadow-md {
+  @apply shadow-gray-900/30;
+}
+
+  
+
+
+
+
+ 
