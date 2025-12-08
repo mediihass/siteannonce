@@ -1,41 +1,41 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import * as yup from 'yup';
+import React from "react";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
 
 // ---------------------------------------------------------------------
-// Validation schema
+// Validation schema (Yup)
 // ---------------------------------------------------------------------
 const schema = yup
-  .object({
+  .object()
+  .shape({
     nom: yup
       .string()
-      .required('Le nom est requis')
-      .min(5, 'Le nom doit contenir au moins 5 caractères'),
+      .required("Le nom est requis")
+      .min(5, "Le nom doit contenir au moins 5 caractères"),
     cin: yup
       .string()
-      .required('Le CIN est requis')
-      .matches(/^\d{8}$/, 'Le CIN doit contenir exactement 8 chiffres'),
-    email: yup
-      .string()
-      .email('Email invalide')
-      .required("L'email est requis"),
+      .required("Le CIN est requis")
+      .matches(/^\d{8}$/, "Le CIN doit contenir exactement 8 chiffres"),
+    email: yup.string().email("Email invalide").required("L'email est requis"),
     password: yup
       .string()
-      .required('Le mot de passe est requis')
-      .min(6, 'Le mot de passe doit contenir au moins 6 caractères'),
+      .required("Le mot de passe est requis")
+      .min(6, "Le mot de passe doit contenir au moins 6 caractères"),
     confirmPassword: yup
       .string()
-      .oneOf([yup.ref('password'), null], 'Les mots de passe doivent correspondre')
-      .required('La confirmation du mot de passe est requise'),
+      .oneOf(
+        [yup.ref("password"), null],
+        "Les mots de passe doivent correspondre"
+      )
+      .required("La confirmation du mot de passe est requise"),
     conditions: yup
       .boolean()
-      .oneOf([true], 'Vous devez accepter les conditions générales'),
+      .oneOf([true], "Vous devez accepter les conditions générales"),
   })
   .required();
-
 export default function InscriptionForm() {
   const {
     register,
@@ -45,18 +45,21 @@ export default function InscriptionForm() {
     resolver: yupResolver(schema),
   });
 
-  const onSubmit = (data: any) => {
+  const onSubmit = (data) => {
     console.log(data);
-    alert('Formulaire soumis !'); // pour test
+    alert("Formulaire soumis !"); // pour test
   };
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       {/* Nom */}
       <div>
-        <label className="block text-sm font-medium mb-2">Nom</label>
+        <label htmlFor="nom" className="block text-sm font-medium mb-2">
+          Nom
+        </label>
         <input
-          {...register('nom')}
+          id="nom"
+          {...register("nom")}
           placeholder="Votre nom"
           className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
         />
@@ -67,10 +70,13 @@ export default function InscriptionForm() {
 
       {/* CIN */}
       <div>
-        <label className="block text-sm font-medium mb-2">CIN</label>
+        <label htmlFor="cin" className="block text-sm font-medium mb-2">
+          CIN
+        </label>
         <input
-          {...register('cin')}
-          placeholder="Ex : 12345678"
+          id="cin"
+          {...register("cin")}
+          placeholder="Ex: 12345678"
           className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
         />
         {errors.cin && (
@@ -80,9 +86,12 @@ export default function InscriptionForm() {
 
       {/* Email */}
       <div>
-        <label className="block text-sm font-medium mb-2">Email</label>
+        <label htmlFor="email" className="block text-sm font-medium mb-2">
+          Email
+        </label>
         <input
-          {...register('email')}
+          id="email"
+          {...register("email")}
           type="email"
           placeholder="votre@email.com"
           className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
@@ -94,9 +103,12 @@ export default function InscriptionForm() {
 
       {/* Mot de passe */}
       <div>
-        <label className="block text-sm font-medium mb-2">Mot de passe</label>
+        <label htmlFor="password" className="block text-sm font-medium mb-2">
+          Mot de passe
+        </label>
         <input
-          {...register('password')}
+          id="password"
+          {...register("password")}
           type="password"
           placeholder="Mot de passe"
           className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
@@ -108,11 +120,15 @@ export default function InscriptionForm() {
 
       {/* Confirmation du mot de passe */}
       <div>
-        <label className="block text-sm font-medium mb-2">
+        <label
+          htmlFor="confirmPassword"
+          className="block text-sm font-medium mb-2"
+        >
           Confirmation du mot de passe
         </label>
         <input
-          {...register('confirmPassword')}
+          id="confirmPassword"
+          {...register("confirmPassword")}
           type="password"
           placeholder="Confirmez le mot de passe"
           className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
@@ -127,11 +143,15 @@ export default function InscriptionForm() {
       {/* Conditions */}
       <div className="flex items-center">
         <input
-          {...register('conditions')}
+          id="conditions"
+          {...register("conditions")}
           type="checkbox"
           className="h-5 w-5 text-primary rounded focus:ring-primary"
         />
-        <label className="ml-3 text-sm text-gray-700 dark:text-gray-300">
+        <label
+          htmlFor="conditions"
+          className="ml-3 text-sm text-gray-700 dark:text-gray-300"
+        >
           J'accepte les conditions générales
         </label>
       </div>

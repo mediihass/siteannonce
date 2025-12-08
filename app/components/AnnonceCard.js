@@ -1,6 +1,6 @@
-import Link from 'next/link';
+import Link from "next/link";
 
-export default function AnnonceCard({ annonce }: { annonce: any }) {
+export default function AnnonceCard({ annonce }) {
   return (
     <div className="card border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-xl theme-transition overflow-hidden bg-white dark:bg-gray-800 dark:text-gray-300 pr-4 rounded-lg">
       {/* Image */}

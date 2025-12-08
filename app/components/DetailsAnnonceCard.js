@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-export default function DetailsAnnonceCard({ annonce }: { annonce: any }) {
+export default function DetailsAnnonceCard({ annonce }) {
   const handleCommander = () => {
-    alert('Commande confirmée');
+    alert("Commande confirmée");
   };
 
   return (
@@ -12,7 +12,7 @@ export default function DetailsAnnonceCard({ annonce }: { annonce: any }) {
         <img
           src={annonce.image}
           alt={annonce.nom}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain"
         />
       </div>
 

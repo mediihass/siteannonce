@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import * as yup from 'yup';
+import React from "react";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
 
 // ---------------------------------------------------------------------
 // Validation schema (Yup)
@@ -11,20 +11,17 @@ import * as yup from 'yup';
 const schema = yup.object().shape({
   name: yup
     .string()
-    .required('Le nom est obligatoire')
-    .min(4, 'Le nom doit contenir au moins 4 caractères'),
-  email: yup
-    .string()
-    .email('Email invalide')
-    .required('Email obligatoire'),
+    .required("Le nom est obligatoire")
+    .min(4, "Le nom doit contenir au moins 4 caractères"),
+  email: yup.string().email("Email invalide").required("Email obligatoire"),
   telephone: yup
     .string()
-    .required('Numéro de téléphone obligatoire')
-    .matches(/^\d{8}$/, 'Le numéro doit contenir exactement 8 chiffres'),
+    .required("Numéro de téléphone obligatoire")
+    .matches(/^\d{8}$/, "Le numéro doit contenir exactement 8 chiffres"),
   message: yup
     .string()
-    .required('Message est obligatoire')
-    .max(30, 'Le message ne peut pas dépasser 30 caractères'),
+    .required("Message est obligatoire")
+    .max(30, "Le message ne peut pas dépasser 30 caractères"),
 });
 
 export default function ContactPage() {
@@ -37,9 +34,9 @@ export default function ContactPage() {
     resolver: yupResolver(schema),
   });
 
-  const onSubmit = (data: any) => {
-    console.log('Form Data:', data);
-    alert('Message envoyé !');
+  const onSubmit = (data) => {
+    console.log("Form Data:", data);
+    alert("Message envoyé !");
     reset();
   };
 
@@ -55,7 +52,7 @@ export default function ContactPage() {
             <label className="block mb-1 font-medium">Nom</label>
             <input
               type="text"
-              {...register('name')}
+              {...register("name")}
               className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md"
             />
             {errors.name && (
@@ -68,11 +65,13 @@ export default function ContactPage() {
             <label className="block mb-1 font-medium">Email</label>
             <input
               type="email"
-              {...register('email')}
+              {...register("email")}
               className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md"
             />
             {errors.email && (
-              <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+              <p className="text-red-500 text-sm mt-1">
+                {errors.email.message}
+              </p>
             )}
           </div>
 
@@ -81,11 +80,13 @@ export default function ContactPage() {
             <label className="block mb-1 font-medium">Téléphone</label>
             <input
               type="text"
-              {...register('telephone')}
+              {...register("telephone")}
               className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md"
             />
             {errors.telephone && (
-              <p className="text-red-500 text-sm mt-1">{errors.telephone.message}</p>
+              <p className="text-red-500 text-sm mt-1">
+                {errors.telephone.message}
+              </p>
             )}
           </div>
 
@@ -93,12 +94,14 @@ export default function ContactPage() {
           <div>
             <label className="block mb-1 font-medium">Message</label>
             <textarea
-              {...register('message')}
+              {...register("message")}
               rows={4}
               className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md"
             />
             {errors.message && (
-              <p className="text-red-500 text-sm mt-1">{errors.message.message}</p>
+              <p className="text-red-500 text-sm mt-1">
+                {errors.message.message}
+              </p>
             )}
           </div>
 
