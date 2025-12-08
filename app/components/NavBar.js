@@ -1,128 +1,3 @@
-<<<<<<< HEAD
-'use client'
-import { useState, useEffect } from 'react'
-import Link from 'next/link'
-import { Sun, Moon, User } from 'lucide-react'
-
-export default function NavBar() {
-  const [mounted, setMounted] = useState(false)
-  const [darkMode, setDarkMode] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-
-    const saved = localStorage.getItem('darkMode')
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    
-    if (saved === 'true' || (!saved && systemPrefersDark)) {
-      setDarkMode(true)
-      document.documentElement.classList.add('dark')
-    } else {
-      setDarkMode(false)
-      document.documentElement.classList.remove('dark')
-    }
-  }, [])
-
-  const toggleDarkMode = () => {
-    const newDarkMode = !darkMode
-    setDarkMode(newDarkMode)
-
-    if (newDarkMode) {
-      document.documentElement.classList.add('dark')
-      localStorage.setItem('darkMode', 'true')
-    } else {
-      document.documentElement.classList.remove('dark')
-      localStorage.setItem('darkMode', 'false')
-    }
-  }
-
-  const menuItems = [
-    { name: 'Accueil', href: '/' },
-    { name: 'Annonces', href: '/annonces' },
-    { name: 'Inscription', href: '/inscription' },
-    { name: 'Contact', href: '/contact' },
-  ]
-
-  if (!mounted) {
-    return (
-      <nav className="bg-white shadow-md sticky top-0 z-50">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center h-16">
-            <span className="text-xl font-bold text-primary">BALLOUCHI</span>
-          </div>
-        </div>
-      </nav>
-    )
-  }
-
-  return (
-    <nav className="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50 transition-colors duration-300">
-      <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center h-16">
-
-          {/* LOGO */}
-          <div className="flex items-center gap-2">
-            <img 
-              src="/images/logo.png" 
-              alt="Logo Ballouchi" 
-              className="w-10 h-10 object-contain"
-            />
-            <span className="text-xl font-bold text-primary dark:text-green-400 font-titre">
-              BALLOUCHI
-            </span>
-          </div>
-
-          {/* MENU */}
-          <div className="hidden md:flex space-x-8">
-            {menuItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="relative text-gray-700 dark:text-gray-300 font-medium transition duration-300
-                hover:text-primary dark:hover:text-secondary"
-              >
-                {item.name}
-
-                {/* Soulignement animé */}
-                <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-primary dark:bg-secondary transition-all duration-300 hover:w-full"></span>
-              </Link>
-            ))}
-          </div>
-
-          {/* ACTIONS / BOUTONS */}
-          <div className="flex items-center gap-3">
-
-            {/* Bouton Connexion */}
-            <button className="
-              hidden md:flex items-center gap-2 
-              px-4 py-2 rounded-md font-medium 
-              bg-primary text-white dark:bg-secondary 
-              hover:bg-secondary dark:hover:bg-primary 
-              transition-all duration-300
-            ">
-              <User className="w-5 h-5" />
-              Connexion
-            </button>
-
-            {/* Dark Mode */}
-            <button
-              onClick={toggleDarkMode}
-              className="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-300"
-            >
-              {darkMode ? (
-                <Sun className="w-5 h-5 text-yellow-500" />
-              ) : (
-                <Moon className="w-5 h-5 text-gray-700" />
-              )}
-            </button>
-          </div>
-
-        </div>
-      </div>
-    </nav>
-  )
-}
-=======
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
@@ -133,12 +8,15 @@ export default function NavBar() {
   const [darkMode, setDarkMode] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
+  // -------------------------------------------------
+  // Initialise dark mode & indicate component mount
+  // -------------------------------------------------
   useEffect(() => {
     setMounted(true)
 
     const saved = localStorage.getItem('darkMode')
     const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    
+
     if (saved === 'true' || (!saved && systemPrefersDark)) {
       setDarkMode(true)
       document.documentElement.classList.add('dark')
@@ -148,6 +26,9 @@ export default function NavBar() {
     }
   }, [])
 
+  // -------------------------------------------------
+  // Toggle dark mode and persist preference
+  // -------------------------------------------------
   const toggleDarkMode = () => {
     const newDarkMode = !darkMode
     setDarkMode(newDarkMode)
@@ -168,6 +49,9 @@ export default function NavBar() {
     { name: 'Contact', href: '/contact' },
   ]
 
+  // -------------------------------------------------
+  // Show a minimal placeholder until client‑side mount
+  // -------------------------------------------------
   if (!mounted) {
     return (
       <nav className="bg-white shadow-md sticky top-0 z-50">
@@ -180,6 +64,9 @@ export default function NavBar() {
     )
   }
 
+  // -------------------------------------------------
+  // Main navigation markup
+  // -------------------------------------------------
   return (
     <nav className="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50 transition-colors duration-300">
       <div className="container mx-auto px-4">
@@ -187,9 +74,9 @@ export default function NavBar() {
 
           {/* LOGO */}
           <div className="flex items-center gap-2">
-            <img 
-              src="/images/logo.png" 
-              alt="Logo Ballouchi" 
+            <img
+              src="/images/logo.png"
+              alt="Logo Ballouchi"
               className="w-10 h-10 object-contain"
             />
             <span className="text-xl font-bold text-primary dark:text-green-400 font-titre">
@@ -197,27 +84,30 @@ export default function NavBar() {
             </span>
           </div>
 
-          {/* Centered Menu Items */}
+          {/* Desktop menu */}
           <div className="grow hidden md:flex justify-center space-x-8">
-            {menuItems.map((item) => (
+            {menuItems.map(item => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="relative text-gray-700 dark:text-gray-300 font-medium transition duration-300
-                hover:text-primary dark:hover:text-secondary"
+                className="relative text-gray-700 dark:text-gray-300 font-medium transition duration-300 hover:text-primary dark:hover:text-secondary"
               >
                 {item.name}
-                <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-primary dark:bg-secondary transition-all duration-300 hover:w-full"></span>
+                <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-primary dark:bg-secondary transition-all duration-300 hover:w-full" />
               </Link>
             ))}
           </div>
 
-          {/* ACTIONS / BOUTONS */}
+          {/* Action buttons */}
           <div className="flex items-center gap-3">
 
+            {/* Optional login button (hidden on small screens) */}
+            <button className="hidden md:flex items-center gap-2 px-4 py-2 rounded-md font-medium bg-primary text-white dark:bg-secondary hover:bg-secondary dark:hover:bg-primary transition-all duration-300">
+              <User className="w-5 h-5" />
+              Connexion
+            </button>
 
-
-            {/* Mobile Menu Toggle Button */}
+            {/* Mobile menu toggle */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="md:hidden p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-300"
@@ -225,7 +115,7 @@ export default function NavBar() {
               {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
 
-            {/* Dark Mode Toggle */}
+            {/* Dark mode toggle */}
             <button
               onClick={toggleDarkMode}
               className="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-300"
@@ -239,16 +129,15 @@ export default function NavBar() {
           </div>
         </div>
 
-         {/* Mobile Menu Items */}
+        {/* Mobile menu items */}
         {isMenuOpen && (
           <div className="flex flex-col md:hidden mt-2">
-            {menuItems.map((item) => (
+            {menuItems.map(item => (
               <Link
                 key={item.name}
                 href={item.href}
-                onClick={() => setIsMenuOpen(false)} // Close menu on item click
-                className="block text-gray-700 dark:text-gray-300 font-medium p-2 transition duration-300
-                hover:text-primary dark:hover:text-secondary"
+                onClick={() => setIsMenuOpen(false)}
+                className="block text-gray-700 dark:text-gray-300 font-medium p-2 transition duration-300 hover:text-primary dark:hover:text-secondary"
               >
                 {item.name}
               </Link>
@@ -259,4 +148,3 @@ export default function NavBar() {
     </nav>
   )
 }
->>>>>>> dea8870 (second update)

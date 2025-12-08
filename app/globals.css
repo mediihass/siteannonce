@@ -1,45 +1,29 @@
-<<<<<<< HEAD
+@import url('https://cdn.jsdelivr.net/npm/tailwindcss@4.0.0/dist/tailwind.min.css'); /* Tailwind v4 */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
-/* 🎨Importation de polices Google Fonts 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Itim&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
-*/
+/* 🎨 Importation de polices Google Fonts */
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
+/* Personnalisation via @theme */
 @theme {
- /* custom colors */--color-primary: #3498db ;--color-secondary: #BE123C ;--color-rose-500: oklch(0.7 0.15 25);--color-mint-500: oklch(0.72 0.11 178);
- /*custom fonts */--font-titre: "Itim";
- }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-/* Dark mode activé par la classe .dark sur html */
-=======
-  /* 🎨Importation de polices Google Fonts */
-
-
-@import url('https://cdn.jsdelivr.net/npm/tailwindcss@4.0.0/dist/tailwind.min.css');   /* Tailwind v4 */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap');
-
- /* Importation de Tailwind*/
- @import "tailwindcss";
- /* Personnalisation via @theme*/
- @theme {
- /* custom colors */--color-primary: #3498db;--color-secondary: #be123c;--color-rose-500: oklch(0.7 0.15 25);--color-mint-500: oklch(0.72 0.11 178);
- /*custom fonts */--font-titre: "Itim";--font-arabe: "Reem Kufi";
+  /* Custom colors */
+  --color-primary: #3498db; 
+  --color-secondary: #BE123C; 
+  --color-rose-500: oklch(0.7 0.15 25);
+  --color-mint-500: oklch(0.72 0.11 178);
+  
+  /* Custom fonts */
+  --font-titre: "Itim";
+  --font-arabe: "Reem Kufi";
   --font-poppins: 'Poppins', sans-serif;
   --font-roboto: 'Roboto', sans-serif;
   --font-sans: 'Open Sans', sans-serif;
- }
+}
+
 @layer base {
   html {
     @apply transition-colors duration-300;
@@ -51,21 +35,11 @@
   }
 
   /* Dark mode activé par la classe .dark sur html */
->>>>>>> dea8870 (second update)
   html.dark body {
     @apply bg-gray-900 text-white;
   }
 
   h1, h2, h3, h4, h5, h6 {
-<<<<<<< HEAD
-    font-family: 'itim';
-  }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Montserrat", sans-serif;
-=======
     font-family: 'Poppins', sans-serif;
   }
 }
@@ -79,7 +53,6 @@ body {
   .btn-secondary {
     @apply bg-[#1e3a8a] hover:bg-blue-900 text-white font-bold py-2 px-4 rounded transition duration-200;
   }
->>>>>>> dea8870 (second update)
 }
 
 /* Styles spécifiques pour le dark mode */
@@ -113,15 +86,4 @@ body {
 
 .dark .shadow-md {
   @apply shadow-gray-900/30;
-<<<<<<< HEAD
 }
-
-  
-
-
-
-
- 
-=======
-}
->>>>>>> dea8870 (second update)
